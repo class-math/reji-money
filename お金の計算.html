@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>イラストレジアプリ</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; text-align: center; background-color: #fcfcfc; color: #333; }
+        
+        /* 合計金額の表示 */
+        #total-display { 
+            font-size: 56px; 
+            margin: 20px 0; 
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* お金を並べる枠（トレイ） */
+        #tray {
+            width: 90%;
+            max-width: 600px;
+            min-height: 200px;
+            margin: 20px auto;
+            background-color: #fff;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 15px;
+            align-content: flex-start;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* 枠の中に表示されるお金のサイズ */
+        .tray-money {
+            height: 60px; /* お札も硬貨も高さを揃えるときれいです */
+            margin: 5px;
+            object-fit: contain;
+            animation: pop 0.2s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 下のボタンエリア */
+        .controls { 
+            background-color: #eee;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .money-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s;
+            padding: 0;
+        }
+        .money-btn:active { transform: scale(0.9); }
+        
+        /* ボタンの画像の大きさ */
+        .money-btn img {
+            height: 80px;
+            display: block;
+        }
+
+        .clear-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 120px; /* ボタンエリアと被らないように */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="total-display">0円</div>
+
+    <div id="tray"></div>
+
+    <button class="clear-btn" onclick="clearTray()">全部消す</button>
+
+    <div class="controls">
+        <button class="money-btn" onclick="addMoney(1, 'money_1.png')">
+            <img src="money_1.png" alt="1円">
+        </button>
+        <button class="money-btn" onclick="addMoney(10, 'money_10.png')">
+            <img src="money_10.png" alt="10円">
+        </button>
+        <button class="money-btn" onclick="addMoney(100, 'money_100.png')">
+            <img src="money_100.png" alt="100円">
+        </button>
+        <button class="money-btn" onclick="addMoney(1000, 'money_1000.png')">
+            <img src="money_1000.png" alt="1000円">
+        </button>
+    </div>
+
+    <script>
+        let total = 0;
+
+        function addMoney(value, fileName) {
+            // 合計を増やす
+            total += value;
+            document.getElementById('total-display').innerText = total.toLocaleString() + "円";
+
+            // 枠に画像を追加
+            const tray = document.getElementById('tray');
+            const img = document.createElement('img');
+            img.src = fileName;
+            img.className = 'tray-money';
+            tray.appendChild(img);
+
+            // 自動で一番下までスクロール（お金が増えた時用）
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        function clearTray() {
+            total = 0;
+            document.getElementById('total-display').innerText = "0円";
+            document.getElementById('tray').innerHTML = "";
+        }
+    </script>
+</body>
+</html>
